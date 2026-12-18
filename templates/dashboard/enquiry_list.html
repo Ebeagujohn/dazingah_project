@@ -1,0 +1,72 @@
+<!-- templates/dashboard/enquiry_list.html -->
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_content %}
+<div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+  <h1 class="text-2xl font-bold text-[#0b2545] mb-0">Customer Enquiries</h1>
+  <div class="inline-flex rounded-md shadow-xs overflow-hidden border border-[#0b2545]" role="group" aria-label="Filter enquiries by status">
+    <a href="?status=all" class="px-3.5 py-1.5 text-xs font-semibold transition-colors {% if status_filter == 'all' %}bg-[#0b2545] text-white{% else %}bg-white text-[#0b2545] hover:bg-slate-50{% endif %}">
+      All
+    </a>
+    <a href="?status=open" class="px-3.5 py-1.5 text-xs font-semibold border-l border-[#0b2545] transition-colors {% if status_filter == 'open' %}bg-[#0b2545] text-white{% else %}bg-white text-[#0b2545] hover:bg-slate-50{% endif %}">
+      Open
+    </a>
+    <a href="?status=handled" class="px-3.5 py-1.5 text-xs font-semibold border-l border-[#0b2545] transition-colors {% if status_filter == 'handled' %}bg-[#0b2545] text-white{% else %}bg-white text-[#0b2545] hover:bg-slate-50{% endif %}">
+      Handled
+    </a>
+  </div>
+</div>
+
+<div class="bg-white rounded-lg border border-slate-200 shadow-xs overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse text-sm align-middle">
+      <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-600">
+        <tr>
+          <th class="py-3 px-4 whitespace-nowrap">From</th>
+          <th class="py-3 px-4">Subject &amp; Message</th>
+          <th class="py-3 px-4 whitespace-nowrap">Status</th>
+          <th class="py-3 px-4 text-right whitespace-nowrap">Action</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for enq in enquiries %}
+          <tr class="hover:bg-slate-50/70">
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              <strong class="font-semibold text-[#0b2545]">{{ enq.full_name }}</strong><br>
+              <span class="text-xs text-slate-500">{{ enq.email }}</span>
+              {% if enq.phone %}<br><span class="text-xs text-slate-500">{{ enq.phone }}</span>{% endif %}
+            </td>
+            <td class="py-3.5 px-4">
+              <div class="font-semibold text-slate-900">{{ enq.subject }}</div>
+              <p class="text-xs text-slate-600 mt-1 mb-1">{{ enq.message }}</p>
+              <span class="text-xs text-slate-400">{{ enq.created_at|date:"M d, Y H:i" }}</span>
+            </td>
+            <td class="py-3.5 px-4 whitespace-nowrap">
+              {% if enq.is_handled %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">
+                  Handled
+                </span>
+              {% else %}
+                <span class="inline-flex items-center px-2.5 py-0.5 rounded text-xs font-semibold bg-[#c8962e]/20 text-[#0b2545] border border-[#c8962e]/50">
+                  Open
+                </span>
+              {% endif %}
+            </td>
+            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+              <form method="post" action="{% url 'dashboard:enquiry_toggle_handled' enq.pk %}" class="inline">
+                {% csrf_token %}
+                <button type="submit" class="inline-flex items-center px-3 py-1.5 rounded text-xs font-semibold border border-[#0b2545] text-[#0b2545] hover:bg-[#0b2545] hover:text-white transition-colors">
+                  {% if enq.is_handled %}Mark Open{% else %}Mark Handled{% endif %}
+                </button>
+              </form>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="text-center text-slate-500 py-6 px-4">No enquiries found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

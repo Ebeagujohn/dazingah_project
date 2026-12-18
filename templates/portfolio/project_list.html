@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">Projects</span>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">Verified Projects</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-4"></div>
+    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed">
+      Selected project deliverables, supply milestones, and infrastructure engagements.
+    </p>
+  </div>
+</section>
+
+<!-- Projects List -->
+<section class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      {% for project in projects %}
+        <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:border-[#D9A036] transition-colors flex flex-col md:flex-row shadow-xs">
+          <div class="relative md:w-2/5 h-56 md:h-auto bg-[#0B192C] shrink-0 overflow-hidden">
+            {% if project.image %}
+              <img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" class="w-full h-full object-cover">
+            {% endif %}
+            <span class="absolute top-3 left-3 px-3 py-1 rounded text-xs font-bold bg-[#0B192C] text-[#E5B452] border border-[#D9A036]/50">
+              {{ project.get_status_display }}
+            </span>
+          </div>
+          <div class="p-6 md:w-3/5 flex flex-col justify-between">
+            <div>
+              {% if project.sector %}
+                <p class="text-xs font-bold uppercase tracking-wider text-[#D9A036] mb-1.5">{{ project.sector.name }}</p>
+              {% endif %}
+              <h2 class="text-xl font-bold text-[#0B192C] mb-2.5">{{ project.title }}</h2>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">{{ project.summary }}</p>
+            </div>
+            <div>
+              <a href="{% url 'portfolio:project_detail' project.slug %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#D9A036] transition-colors">
+                <span>Project Details</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <p class="text-slate-600">Verified projects will appear here once published.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-xs font-medium text-slate-300 mb-3" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">Leadership</span>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-white">Leadership</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-3"></div>
+    <p class="text-slate-300 text-base leading-relaxed mt-4 max-w-2xl">
+      Governance and executive leadership guiding Dazingah Icons Concepts Limited.
+    </p>
+  </div>
+</section>
+
+<!-- Leadership Grid -->
+<section class="py-16 lg:py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    {% if leaders %}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {% for leader in leaders %}
+          <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-xs flex flex-col">
+            {% if leader.photo %}
+              <div class="bg-[#0B192C] h-64 overflow-hidden">
+                <img
+                  src="{{ leader.photo.url }}"
+                  alt="{{ leader.photo_alt|default:leader.full_name }}"
+                  class="w-full h-full object-cover object-top"
+                >
+              </div>
+            {% endif %}
+            <div class="p-6 flex-1 flex flex-col">
+              <h2 class="text-lg font-bold text-[#0B192C]">{{ leader.full_name }}</h2>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#D9A036] mt-1">{{ leader.role_title }}</p>
+              {% if leader.bio %}
+                <p class="text-sm text-slate-600 leading-relaxed mt-3">{{ leader.bio }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center text-slate-500 shadow-xs">
+        Leadership profiles will appear here once published.
+      </div>
+    {% endif %}
+
+    <!-- Call to Action -->
+    <div class="mt-12 bg-white rounded-2xl border border-slate-200 border-l-4 border-l-[#D9A036] p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6 shadow-xs">
+      <div>
+        <h2 class="text-xl font-bold text-[#0B192C]">Connect With Our Executive Team</h2>
+        <p class="text-sm text-slate-600 mt-1">Reach out for institutional partnerships, joint ventures, and corporate enquiries.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="inline-flex items-center justify-center px-6 py-3 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors shrink-0">
+        Contact Us Today
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

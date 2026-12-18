@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">Business Sectors</span>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">Business Sectors</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-4"></div>
+    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed">
+      Explore the core operational industries and infrastructure domains served by {{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}.
+    </p>
+  </div>
+</section>
+
+<!-- Sectors Grid -->
+<section class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {% for sector in sectors %}
+        <article class="relative h-72 rounded-2xl overflow-hidden group bg-[#0B192C] border border-slate-800 shadow-sm hover:border-[#D9A036] transition-colors">
+          {% if sector.image %}
+            <img src="{{ sector.image.url }}" alt="{{ sector.image_alt|default:sector.name }}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          {% endif %}
+          <div class="absolute inset-0 bg-gradient-to-t from-[#060E1A] via-[#0B192C]/75 to-[#0B192C]/25"></div>
+          <div class="relative h-full p-6 flex flex-col justify-end">
+            <h2 class="text-xl font-bold text-white mb-2">{{ sector.name }}</h2>
+            <p class="text-sm text-slate-200 line-clamp-2 mb-4">{{ sector.summary }}</p>
+            <a href="{% url 'portfolio:sector_detail' sector.slug %}" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#D9A036] hover:text-[#E5B452] transition-colors">
+              <span>View Scope</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </article>
+      {% empty %}
+        <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+          <p class="text-slate-600">Business sector profiles will appear here once published.</p>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

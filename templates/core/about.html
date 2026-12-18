@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">About Us</span>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">
+      About {{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}
+    </h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-4"></div>
+    <p class="text-slate-200 text-base sm:text-lg max-w-2xl mt-4 leading-relaxed">
+      Incorporated under CAMA 2020 &middot; CAC Reg. No. {{ site_settings.cac_number|default:"9181878" }}
+    </p>
+  </div>
+</section>
+
+<!-- Corporate Profile & Credentials -->
+<section class="py-20 bg-white border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <div class="lg:col-span-7 space-y-6">
+        <div>
+          <h2 class="text-3xl font-bold tracking-tight text-[#0B192C]">Corporate Profile</h2>
+          <div class="w-12 h-1 bg-[#D9A036] mt-3"></div>
+        </div>
+        <div class="text-slate-600 text-base leading-relaxed space-y-4">
+          <p>
+            {{ site_settings.about_profile|default:"Dazingah Icons Concepts Limited is incorporated under the Companies and Allied Matters Act 2020 to deliver structured solutions across key industrial, commercial, infrastructure, and resource sectors." }}
+          </p>
+        </div>
+
+        {% if site_settings.mission_statement or site_settings.vision_statement %}
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+            {% if site_settings.mission_statement %}
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-[#D9A036] p-6">
+                <h3 class="text-lg font-bold text-[#0B192C] mb-2">Our Mission</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{{ site_settings.mission_statement }}</p>
+              </div>
+            {% endif %}
+            {% if site_settings.vision_statement %}
+              <div class="rounded-2xl bg-slate-50 border border-slate-200 border-t-4 border-t-[#0B192C] p-6">
+                <h3 class="text-lg font-bold text-[#0B192C] mb-2">Our Vision</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">{{ site_settings.vision_statement }}</p>
+              </div>
+            {% endif %}
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-2xl bg-[#0B192C] text-white p-7 border-t-4 border-[#D9A036] shadow-lg">
+          <h3 class="text-lg font-bold text-white pb-4 mb-5 border-b border-white/10">Corporate Credentials</h3>
+          <ul class="space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#D9A036] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/>
+              </svg>
+              <div>
+                <strong class="text-slate-300 font-semibold">Entity:</strong>
+                <span class="text-white ml-1">{{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}</span>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#D9A036] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+              </svg>
+              <div>
+                <strong class="text-slate-300 font-semibold">CAC Number:</strong>
+                <span class="text-[#E5B452] font-semibold ml-1">{{ site_settings.cac_number|default:"9181878" }}</span>
+              </div>
+            </li>
+            {% if site_settings.office_address %}
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-[#D9A036] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+                <div>
+                  <strong class="text-slate-300 font-semibold">Address:</strong>
+                  <span class="text-white ml-1">{{ site_settings.office_address }}</span>
+                </div>
+              </li>
+            {% endif %}
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#D9A036] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <div class="break-all">
+                <strong class="text-slate-300 font-semibold">Email:</strong>
+                <a href="mailto:{{ site_settings.email|default:'dazingahiconsconcept@gmail.com' }}" class="text-white hover:text-[#D9A036] transition-colors ml-1">{{ site_settings.email|default:"dazingahiconsconcept@gmail.com" }}</a>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-[#D9A036] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+              </svg>
+              <div>
+                <strong class="text-slate-300 font-semibold">Telephone:</strong>
+                <a href="tel:{{ site_settings.phone|default:'+2347037068376' }}" class="text-white hover:text-[#D9A036] transition-colors ml-1">{{ site_settings.phone|default:"+234 703 706 8376" }}</a>
+              </div>
+            </li>
+          </ul>
+          <div class="mt-6 pt-5 border-t border-white/10">
+            <a href="{% url 'portfolio:sector_list' %}" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors">
+              Explore Our Sectors
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom CTA -->
+<section class="py-16 bg-slate-50">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-2xl bg-white border border-slate-200 border-l-4 border-l-[#D9A036] px-6 py-10 sm:px-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B192C]">Ready to Discuss a Project or Partnership?</h2>
+        <p class="text-slate-600 text-base">Reach out to our team for structured corporate execution and enquiries.</p>
+      </div>
+      <a href="{% url 'core:contact' %}" class="inline-flex items-center justify-center px-6 py-3.5 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors shrink-0">
+        Contact Us Today
+      </a>
+    </div>
+  </div>
+</section>
+{% endblock %}

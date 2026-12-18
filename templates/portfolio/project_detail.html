@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <a href="{% url 'portfolio:project_list' %}" class="hover:text-[#D9A036] transition-colors">Projects</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">{{ project.title }}</span>
+    </nav>
+
+    <div class="flex flex-wrap items-center gap-3 mb-3">
+      <span class="inline-block px-3 py-1 rounded text-xs font-bold bg-[#D9A036] text-[#0B192C]">
+        {{ project.get_status_display }}
+      </span>
+      {% if project.sector %}
+        <span class="inline-block px-3 py-1 rounded text-xs font-semibold bg-[#10243E] text-[#E5B452] border border-[#D9A036]/40">
+          {{ project.sector.name }}
+        </span>
+      {% endif %}
+    </div>
+
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">{{ project.title }}</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-4"></div>
+    {% if project.summary %}
+      <p class="text-slate-200 text-base sm:text-lg max-w-3xl mt-4 leading-relaxed">{{ project.summary }}</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- Project Details -->
+<section class="py-20 bg-slate-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-8 space-y-6">
+        {% if project.image %}
+          <div class="rounded-2xl overflow-hidden bg-[#0B192C] border border-slate-200 shadow-sm">
+            <img src="{{ project.image.url }}" alt="{{ project.image_alt|default:project.title }}" class="w-full max-h-[440px] object-cover">
+          </div>
+        {% endif %}
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-8 shadow-xs space-y-4">
+          <div>
+            <h2 class="text-2xl font-bold text-[#0B192C]">Project Scope &amp; Execution</h2>
+            <div class="w-12 h-1 bg-[#D9A036] mt-3"></div>
+          </div>
+          {% if project.description %}
+            <div class="text-slate-600 text-base leading-relaxed space-y-4">
+              {{ project.description|linebreaks }}
+            </div>
+          {% elif project.summary %}
+            <p class="text-slate-600 text-base leading-relaxed">{{ project.summary }}</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <div class="rounded-2xl bg-[#0B192C] text-white p-7 border-t-4 border-[#D9A036] shadow-lg space-y-5">
+          <h3 class="text-lg font-bold text-white pb-3 border-b border-white/10">Project Summary</h3>
+          <dl class="space-y-3.5 text-sm">
+            <div>
+              <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Status</dt>
+              <dd class="text-[#E5B452] font-semibold mt-0.5">{{ project.get_status_display }}</dd>
+            </div>
+            {% if project.sector %}
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Sector</dt>
+                <dd class="text-white mt-0.5">{{ project.sector.name }}</dd>
+              </div>
+            {% endif %}
+            {% if project.location %}
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Location</dt>
+                <dd class="text-white mt-0.5">{{ project.location }}</dd>
+              </div>
+            {% endif %}
+            {% if project.client_name %}
+              <div>
+                <dt class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Client</dt>
+                <dd class="text-white mt-0.5">{{ project.client_name }}</dd>
+              </div>
+            {% endif %}
+          </dl>
+
+          <div class="space-y-3 pt-3 border-t border-white/10">
+            <a href="{% url 'core:contact' %}" class="w-full inline-flex items-center justify-center px-5 py-3 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors">
+              Discuss a Similar Project
+            </a>
+            <a href="{% url 'portfolio:project_list' %}" class="w-full inline-flex items-center justify-center px-5 py-2.5 rounded text-sm font-semibold text-white border border-white/25 hover:border-[#D9A036] hover:text-[#D9A036] transition-colors">
+              All Projects
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

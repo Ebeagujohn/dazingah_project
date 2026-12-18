@@ -1,0 +1,165 @@
+<!-- templates/accounts/staff_list.html -->
+{% extends "dashboard/base_dashboard.html" %}
+
+{% block dashboard_heading %}Site Managers{% endblock %}
+
+{% block dashboard_actions %}
+  <a
+    href="{% url 'accounts:create_site_manager' %}"
+    class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors shadow-xs"
+  >
+    <span>+</span>
+    <span>Create Site Manager</span>
+  </a>
+{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-6xl space-y-6">
+  <!-- Page Intro -->
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div>
+      <h2 class="text-lg font-bold text-[#0B192C]">Staff &amp; Access Control</h2>
+      <p class="text-xs text-slate-500 mt-0.5">
+        Only Main Administrators can create or manage Site Manager accounts.
+      </p>
+      <div class="w-12 h-1 bg-[#D9A036] mt-2 rounded-full"></div>
+    </div>
+  </div>
+
+  <!-- Site Manager Accounts Card -->
+  <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
+      <h3 class="text-sm font-bold text-[#0B192C]">Site Manager Accounts</h3>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-slate-700">
+        {{ site_managers|length }} total
+      </span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <th class="px-6 py-3.5">Name &amp; Username</th>
+            <th class="px-6 py-3.5">Email / Phone</th>
+            <th class="px-6 py-3.5">Created By</th>
+            <th class="px-6 py-3.5">Status</th>
+            <th class="px-6 py-3.5 text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-sm">
+          {% for mgr in site_managers %}
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="px-6 py-4">
+                <div class="font-semibold text-[#0B192C]">
+                  {{ mgr.get_full_name|default:mgr.username }}
+                </div>
+                <div class="text-xs text-slate-500 mt-0.5">@{{ mgr.username }}</div>
+              </td>
+
+              <td class="px-6 py-4">
+                <div class="text-slate-800">{{ mgr.email|default:"—" }}</div>
+                {% if mgr.phone %}
+                  <div class="text-xs text-slate-500 mt-0.5">{{ mgr.phone }}</div>
+                {% endif %}
+              </td>
+
+              <td class="px-6 py-4 text-xs text-slate-600">
+                {{ mgr.created_by.username|default:"System" }}
+              </td>
+
+              <td class="px-6 py-4">
+                {% if mgr.is_active %}
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500"></span>
+                    Active
+                  </span>
+                {% else %}
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-600 border border-slate-200">
+                    <span class="h-1.5 w-1.5 rounded-full bg-slate-400"></span>
+                    Inactive
+                  </span>
+                {% endif %}
+              </td>
+
+              <td class="px-6 py-4 text-right">
+                <div class="inline-flex items-center justify-end gap-2">
+                  <a
+                    href="{% url 'accounts:reset_site_manager_password' mgr.pk %}"
+                    class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-[#0B192C]/25 text-[#0B192C] hover:bg-[#0B192C] hover:text-white transition-colors"
+                  >
+                    Reset Password
+                  </a>
+
+                  <form method="post" action="{% url 'accounts:toggle_site_manager_active' mgr.pk %}" class="inline">
+                    {% csrf_token %}
+                    {% if mgr.is_active %}
+                      <button
+                        type="submit"
+                        class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 transition-colors"
+                      >
+                        Deactivate
+                      </button>
+                    {% else %}
+                      <button
+                        type="submit"
+                        class="inline-flex items-center px-3 py-1.5 rounded-lg text-xs font-semibold border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 transition-colors"
+                      >
+                        Activate
+                      </button>
+                    {% endif %}
+                  </form>
+                </div>
+              </td>
+            </tr>
+          {% empty %}
+            <tr>
+              <td colspan="5" class="px-6 py-10 text-center text-sm text-slate-500">
+                No Site Managers created yet. Click <strong class="text-[#0B192C]">+ Create Site Manager</strong> above to add one.
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Main Administrators Card -->
+  <div class="bg-white rounded-xl border border-slate-200 shadow-xs overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50/60">
+      <h3 class="text-sm font-bold text-[#0B192C]">Main Administrators</h3>
+      <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200/80 text-slate-700">
+        {{ main_admins|length }} total
+      </span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 bg-slate-50 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+            <th class="px-6 py-3.5">Username</th>
+            <th class="px-6 py-3.5">Email</th>
+            <th class="px-6 py-3.5">Role</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-sm">
+          {% for admin_user in main_admins %}
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="px-6 py-4 font-semibold text-[#0B192C]">
+                {{ admin_user.username }}
+              </td>
+              <td class="px-6 py-4 text-slate-700">
+                {{ admin_user.email|default:"—" }}
+              </td>
+              <td class="px-6 py-4">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#0B192C] text-[#D9A036]">
+                  Main Administrator
+                </span>
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

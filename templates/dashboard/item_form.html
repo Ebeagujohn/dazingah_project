@@ -1,0 +1,66 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_heading %}Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="max-w-4xl">
+  <div class="mb-5">
+    <h1 class="text-xl font-bold text-[#0B192C]">{{ heading }}</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-2"></div>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="bg-white rounded-xl border border-slate-200 shadow-xs p-6 sm:p-8 space-y-6">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div role="alert" class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    <div class="space-y-5">
+      {% for field in form %}
+        {% if field.field.widget.input_type == "checkbox" %}
+          <label for="{{ field.id_for_label }}" class="flex items-start gap-3 pt-2 cursor-pointer">
+            <div class="mt-0.5 [&_input]:h-4 [&_input]:w-4 [&_input]:rounded [&_input]:border-slate-300 [&_input]:text-[#0B192C]">
+              {{ field }}
+            </div>
+            <span class="text-sm">
+              <strong class="font-semibold text-[#0B192C]">{{ field.label }}</strong>
+              {% if field.help_text %}
+                <span class="block text-xs text-slate-500">{{ field.help_text }}</span>
+              {% endif %}
+            </span>
+          </label>
+        {% else %}
+          <div>
+            <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-[#0B192C] mb-1.5">
+              {{ field.label }}
+            </label>
+            <div class="[&_input]:w-full [&_input]:rounded-lg [&_input]:border [&_input]:border-slate-300 [&_input]:px-3.5 [&_input]:py-2.5 [&_input]:text-sm [&_input]:text-slate-900 focus:[&_input]:border-[#0B192C] focus:[&_input]:outline-none
+                        [&_select]:w-full [&_select]:rounded-lg [&_select]:border [&_select]:border-slate-300 [&_select]:bg-white [&_select]:px-3.5 [&_select]:py-2.5 [&_select]:text-sm [&_select]:text-slate-900
+                        [&_textarea]:w-full [&_textarea]:rounded-lg [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:px-3.5 [&_textarea]:py-2.5 [&_textarea]:text-sm [&_textarea]:text-slate-900 [&_textarea]:min-h-[110px]
+                        [&_input[type='file']]:border-0 [&_input[type='file']]:px-0 [&_input[type='file']]:py-1 [&_input[type='file']]:text-xs [&_input[type='file']]:text-slate-600">
+              {{ field }}
+            </div>
+            {% if field.help_text %}
+              <p class="mt-1 text-xs text-slate-500">{{ field.help_text }}</p>
+            {% endif %}
+            {% if field.errors %}
+              <p class="mt-1 text-xs text-red-600">{{ field.errors|join:", " }}</p>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <div class="pt-4 border-t border-slate-200 flex items-center gap-3">
+      <button type="submit" class="inline-flex items-center px-5 py-2.5 rounded-lg text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors">
+        Save
+      </button>
+      <a href="javascript:history.back()" class="inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-medium border border-slate-300 text-slate-700 hover:bg-slate-50 transition-colors">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

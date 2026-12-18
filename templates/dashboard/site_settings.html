@@ -1,0 +1,47 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_heading %}Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="bg-white border border-slate-200 rounded-lg p-6 max-w-4xl">
+  <div class="mb-5 pb-3 border-b border-slate-200">
+    <h2 class="text-lg font-semibold text-brand-navy">Site Settings</h2>
+    <p class="text-xs text-slate-500 mt-1">Manage global company details, registration credentials, and corporate profile copy.</p>
+  </div>
+
+  <form method="post" enctype="multipart/form-data" novalidate class="space-y-5">
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div role="alert" class="px-4 py-3 rounded border border-red-200 bg-red-50 text-sm text-red-800">
+        {{ form.non_field_errors }}
+      </div>
+    {% endif %}
+
+    {% for field in form %}
+      <div class="space-y-1.5">
+        <label for="{{ field.id_for_label }}" class="block text-sm font-semibold text-brand-navy">
+          {{ field.label }}{% if field.field.required %}<span class="text-red-600 ml-0.5">*</span>{% endif %}
+        </label>
+        <div class="[&_input[type='text']]:w-full [&_input[type='email']]:w-full [&_input[type='url']]:w-full [&_input[type='number']]:w-full [&_input:not([type='checkbox']):not([type='file'])]:rounded [&_input:not([type='checkbox']):not([type='file'])]:border [&_input:not([type='checkbox']):not([type='file'])]:border-slate-300 [&_input:not([type='checkbox']):not([type='file'])]:px-3 [&_input:not([type='checkbox']):not([type='file'])]:py-2 [&_input:not([type='checkbox']):not([type='file'])]:text-sm [&_select]:w-full [&_select]:rounded [&_select]:border [&_select]:border-slate-300 [&_select]:px-3 [&_select]:py-2 [&_select]:text-sm [&_textarea]:w-full [&_textarea]:rounded [&_textarea]:border [&_textarea]:border-slate-300 [&_textarea]:px-3 [&_textarea]:py-2 [&_textarea]:text-sm [&_textarea]:min-h-[110px]">
+          {{ field }}
+        </div>
+        {% if field.help_text %}
+          <p class="text-xs text-slate-500">{{ field.help_text }}</p>
+        {% endif %}
+        {% if field.errors %}
+          <p class="text-xs font-medium text-red-600">{{ field.errors|join:", " }}</p>
+        {% endif %}
+      </div>
+    {% endfor %}
+
+    <div class="pt-3 border-t border-slate-100 flex items-center gap-3">
+      <button type="submit" class="inline-flex items-center px-4 py-2 rounded text-sm font-semibold bg-[#c8962e] text-white hover:bg-[#b18120] transition-colors">
+        Save Settings
+      </button>
+      <a href="{% url 'dashboard:overview' %}" class="inline-flex items-center px-4 py-2 rounded text-sm font-medium text-slate-700 border border-slate-300 hover:bg-slate-50 transition-colors">
+        Cancel
+      </a>
+    </div>
+  </form>
+</div>
+{% endblock %}

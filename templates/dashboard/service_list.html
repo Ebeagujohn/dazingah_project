@@ -1,0 +1,49 @@
+{% extends "dashboard/base_dashboard.html" %}
+{% block dashboard_heading %}Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="bg-white border border-slate-200 rounded-lg p-6">
+  <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+    <h2 class="text-lg font-semibold text-brand-navy">Services</h2>
+    <a href="{% url 'dashboard:service_create' %}" class="inline-flex items-center px-3.5 py-2 rounded text-sm font-semibold bg-[#c8962e] text-white hover:bg-[#b18120] transition-colors">
+      + Add Service
+    </a>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-left border-collapse text-sm">
+      <thead>
+        <tr class="border-b border-slate-200 text-xs font-semibold uppercase tracking-wider text-slate-600">
+          <th class="py-3 px-4">Title</th>
+          <th class="py-3 px-4">Sector</th>
+          <th class="py-3 px-4 whitespace-nowrap">Published</th>
+          <th class="py-3 px-4 text-right whitespace-nowrap">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for service in services %}
+          <tr class="hover:bg-slate-50">
+            <td class="py-3 px-4 font-medium text-brand-navy">{{ service.title }}</td>
+            <td class="py-3 px-4 text-slate-600">{{ service.sector.name|default:"—" }}</td>
+            <td class="py-3 px-4 whitespace-nowrap">
+              {% if service.is_published %}
+                <span class="text-slate-700">Published</span>
+              {% else %}
+                <span class="text-slate-400">Draft</span>
+              {% endif %}
+            </td>
+            <td class="py-3 px-4 text-right whitespace-nowrap space-x-3">
+              <a href="{% url 'dashboard:service_edit' service.pk %}" class="font-medium text-brand-navy hover:text-brand-gold">Edit</a>
+              <a href="{% url 'dashboard:service_delete' service.pk %}" class="font-medium text-red-600 hover:text-red-800">Delete</a>
+            </td>
+          </tr>
+        {% empty %}
+          <tr>
+            <td colspan="4" class="py-8 px-4 text-center text-slate-500">No services found.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

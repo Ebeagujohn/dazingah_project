@@ -1,0 +1,195 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ page_title|default:"Dazingah Icons Concepts Limited" }}</title>
+  <meta name="description" content="{{ meta_description|default:'Dazingah Icons Concepts Limited — Multi-sector corporate enterprise in Nigeria.' }}">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060E1A',
+              900: '#0B192C',
+              800: '#10243E',
+            },
+            gold: {
+              400: '#E5B452',
+              500: '#D9A036',
+              600: '#BC8622',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-white text-slate-800 antialiased">
+  <header class="sticky top-0 z-50 bg-[#0B192C]/95 backdrop-blur-sm border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+<a href="{% url 'core:home' %}" class="flex items-center gap-3 shrink-0 group">
+  <img
+    src="{% static 'img/logo-icon.png' %}"
+    alt="{{ site_settings.company_name|default:'Dazingah Icons Concepts Limited' }} logo"
+    onerror="this.style.display='none';"
+    class="h-12 w-auto object-contain"
+  >
+  <span class="flex flex-col leading-tight">
+    <span class="text-sm sm:text-base font-extrabold tracking-wide text-white uppercase">
+      Dazingah Icons
+    </span>
+    <span class="text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] text-[#D9A036] uppercase">
+      Concepts Limited
+    </span>
+  </span>
+</a>
+
+
+        <button
+          type="button"
+          id="mobile-menu-button"
+          aria-controls="mainNavbar"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          class="lg:hidden inline-flex items-center justify-center p-2 rounded text-slate-200 hover:text-white border border-white/15"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <nav id="mainNavbar" class="hidden lg:flex lg:items-center lg:gap-6">
+          <a href="{% url 'core:home' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Home</a>
+          <a href="{% url 'core:about' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">About Us</a>
+          <a href="{% url 'portfolio:sector_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Business Sectors</a>
+          <a href="{% url 'portfolio:service_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Services</a>
+          <a href="{% url 'portfolio:project_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Projects</a>
+          {% if site_settings.show_leadership_page %}
+            <a href="{% url 'portfolio:leadership_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Leadership</a>
+          {% endif %}
+          {% if site_settings.show_partners_page %}
+            <a href="{% url 'portfolio:partner_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Partners</a>
+          {% endif %}
+          <a href="{% url 'core:contact' %}" class="inline-flex items-center justify-center px-4 py-2 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors">
+            Contact Us
+          </a>
+          {% if user.is_authenticated and user.is_main_admin or user.is_authenticated and user.is_site_manager %}
+            <a href="{% url 'dashboard:overview' %}" class="inline-flex items-center justify-center px-3.5 py-2 rounded text-sm font-medium text-white border border-white/25 hover:border-[#D9A036] hover:text-[#D9A036] transition-colors">
+              Dashboard
+            </a>
+          {% endif %}
+        </nav>
+      </div>
+
+      <!-- Mobile Collapsible Menu -->
+      <div id="mobileNavbarPanel" class="hidden lg:hidden pb-5 pt-2 border-t border-white/10">
+        <div class="flex flex-col space-y-2">
+          <a href="{% url 'core:home' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Home</a>
+          <a href="{% url 'core:about' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">About Us</a>
+          <a href="{% url 'portfolio:sector_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Business Sectors</a>
+          <a href="{% url 'portfolio:service_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Services</a>
+          <a href="{% url 'portfolio:project_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Projects</a>
+          {% if site_settings.show_leadership_page %}
+            <a href="{% url 'portfolio:leadership_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Leadership</a>
+          {% endif %}
+          {% if site_settings.show_partners_page %}
+            <a href="{% url 'portfolio:partner_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Partners</a>
+          {% endif %}
+          <div class="pt-2 flex flex-wrap gap-2">
+            <a href="{% url 'core:contact' %}" class="inline-flex items-center justify-center px-4 py-2 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452]">
+              Contact Us
+            </a>
+            {% if user.is_authenticated and user.is_main_admin or user.is_authenticated and user.is_site_manager %}
+              <a href="{% url 'dashboard:overview' %}" class="inline-flex items-center justify-center px-3.5 py-2 rounded text-sm font-medium text-white border border-white/25 hover:border-[#D9A036] hover:text-[#D9A036]">
+                Dashboard
+              </a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 space-y-2">
+      {% for message in messages %}
+        <div role="alert" class="flex items-center justify-between gap-4 px-4 py-3 rounded border text-sm font-medium {% if message.tags == 'error' %}bg-red-50 border-red-200 text-red-800{% elif message.tags == 'success' %}bg-emerald-50 border-emerald-200 text-emerald-800{% else %}bg-amber-50 border-[#D9A036]/50 text-[#0B192C]{% endif %}">
+          <span>{{ message }}</span>
+          <button type="button" onclick="this.parentElement.remove()" aria-label="Close" class="text-current opacity-70 hover:opacity-100 font-bold px-1">&times;</button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-[#0B192C] text-slate-300 pt-16 pb-10 mt-20 border-t-2 border-[#D9A036]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+        <div class="lg:col-span-5 space-y-3">
+          <h5 class="text-lg font-bold text-white">{{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}</h5>
+          <p class="text-xs uppercase tracking-wider text-[#D9A036] font-semibold">
+            Incorporated under CAMA 2020 | CAC Reg. No.: {{ site_settings.cac_number|default:"9181878" }}
+          </p>
+          {% if site_settings.office_address %}
+            <p class="text-sm text-slate-300 pt-1"><strong class="text-white">Address:</strong> {{ site_settings.office_address }}</p>
+          {% endif %}
+          <p class="text-sm text-slate-300"><strong class="text-white">Email:</strong> <a href="mailto:{{ site_settings.email|default:'dazingahiconsconcept@gmail.com' }}" class="text-slate-200 hover:text-[#D9A036] transition-colors">{{ site_settings.email|default:"dazingahiconsconcept@gmail.com" }}</a></p>
+          <p class="text-sm text-slate-300"><strong class="text-white">Phone:</strong> <a href="tel:{{ site_settings.phone|default:'+2347037068376' }}" class="text-slate-200 hover:text-[#D9A036] transition-colors">{{ site_settings.phone|default:"+234 703 706 8376" }}</a></p>
+        </div>
+
+        <div class="sm:col-span-6 lg:col-span-3 space-y-3">
+          <h6 class="text-xs font-bold uppercase tracking-widest text-[#D9A036]">Quick Links</h6>
+          <ul class="space-y-2 text-sm">
+            <li><a href="{% url 'core:home' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">Home</a></li>
+            <li><a href="{% url 'core:about' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">About Us</a></li>
+            <li><a href="{% url 'portfolio:sector_list' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">Business Sectors</a></li>
+            <li><a href="{% url 'portfolio:service_list' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">Services</a></li>
+            <li><a href="{% url 'portfolio:project_list' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">Projects</a></li>
+            <li><a href="{% url 'core:contact' %}" class="text-slate-300 hover:text-[#D9A036] transition-colors">Contact Us</a></li>
+          </ul>
+        </div>
+
+        <div class="sm:col-span-6 lg:col-span-4 space-y-4">
+          <h6 class="text-xs font-bold uppercase tracking-widest text-[#D9A036]">Corporate Engagement</h6>
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Partner with us for commercial, industrial, infrastructure, and supply-chain solutions.
+          </p>
+          <a href="{% url 'core:contact' %}" class="inline-flex items-center justify-center px-4 py-2.5 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors">
+            Start an Enquiry
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-slate-400">
+        <span>&copy; {% now "Y" %} {{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}. All rights reserved.</span>
+        <span></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const btn = document.getElementById('mobile-menu-button');
+      const panel = document.getElementById('mobileNavbarPanel');
+      if (btn && panel) {
+        btn.addEventListener('click', function () {
+          const expanded = btn.getAttribute('aria-expanded') === 'true';
+          btn.setAttribute('aria-expanded', String(!expanded));
+          panel.classList.toggle('hidden');
+        });
+      }
+    })();
+  </script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
