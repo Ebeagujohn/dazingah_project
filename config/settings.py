@@ -1,6 +1,7 @@
 from pathlib import Path
 import os
 
+import cloudinary
 import dj_database_url
 from dotenv import load_dotenv
 
@@ -132,14 +133,16 @@ STATIC_ROOT = BASE_DIR / "staticfiles"
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 
-CLOUDINARY_STORAGE = {
-    "CLOUD_NAME": os.environ.get("CLOUDINARY_CLOUD_NAME", "h2hudffs8"),
-    "API_KEY": os.environ.get("CLOUDINARY_API_KEY", ""),
-    "API_SECRET": os.environ.get("CLOUDINARY_API_SECRET", ""),
-}
+CLOUDINARY_URL = os.environ.get("CLOUDINARY_URL", "").strip()
 
-# Use Cloudinary in production when API credentials are present; local disk otherwise
-if CLOUDINARY_STORAGE["API_KEY"] and CLOUDINARY_STORAGE["API_SECRET"]:
+if CLOUDINARY_URL:
+    cloudinary.config(cloudinary_url=CLOUDINARY_URL, secure=True)
+    cfg = cloudinary.config()
+    CLOUDINARY_STORAGE = {
+        "CLOUD_NAME": cfg.cloud_name,
+        "API_KEY": cfg.api_key,
+        "API_SECRET": cfg.api_secret,
+    }
     DEFAULT_FILE_STORAGE = "cloudinary_storage.storage.MediaCloudinaryStorage"
     MEDIA_STORAGE_BACKEND = "cloudinary_storage.storage.MediaCloudinaryStorage"
 else:
@@ -184,4 +187,3 @@ LOGGING = {
         },
     },
 }
-
