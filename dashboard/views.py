@@ -33,12 +33,10 @@ def overview_view(request):
 
     context = {
         "site_settings": site_settings,
-        # Keys used by overview.html
         "sectors_count": sector_count,
         "services_count": service_count,
         "projects_count": project_count,
         "enquiries_count": open_enquiry_count,
-        # Keys used by tests_audit.py
         "sector_count": sector_count,
         "published_sector_count": Sector.objects.filter(is_published=True).count(),
         "service_count": service_count,
@@ -50,6 +48,7 @@ def overview_view(request):
         "page_title": "Admin Dashboard Overview",
     }
     return render(request, "dashboard/overview.html", context)
+
 
 @staff_dashboard_required
 def site_settings_view(request):

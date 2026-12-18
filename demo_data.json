@@ -1,0 +1,413 @@
+[
+{
+  "model": "core.sitesettings",
+  "pk": 1,
+  "fields": {
+    "company_name": "Dazingah Icons Concepts Limited",
+    "cac_number": "9181878",
+    "email": "dazingahiconsconcept@gmail.com",
+    "phone": "+234 703 706 8376",
+    "secondary_phone": "",
+    "office_address": "[DRAFT — Pending verified office address from client]",
+    "business_hours": "[DRAFT — Pending approved business hours from client]",
+    "map_embed_url": "",
+    "hero_headline": "Delivering Multi-Sector Excellence Across Industry and Infrastructure",
+    "hero_subheadline": "Dazingah Icons Concepts Limited is a registered Nigerian enterprise delivering reliable solutions across energy, agriculture, real estate, logistics, construction, procurement, natural resources, water, and environmental services.",
+    "hero_cta_text": "Start Now",
+    "about_profile": "Dazingah Icons Concepts Limited (CAC Registration Number 9181878) is incorporated under the Companies and Allied Matters Act 2020 to operate across energy, agriculture and food, real estate, transport and logistics, construction and engineering, procurement and trade, natural resources, water and geoscience, and environment and waste.",
+    "vision": "OK",
+    "mission": "Ok",
+    "core_values": "Integrity and Accountability\r\nOperational Excellence\r\nSafety and Regulatory Compliance\r\nSustainable Value Creation",
+    "show_leadership_page": true,
+    "show_partners_page": true,
+    "updated_at": "2026-12-18T00:42:35.709Z"
+  }
+},
+{
+  "model": "core.enquiry",
+  "pk": 1,
+  "fields": {
+    "full_name": "test1",
+    "email": "test@test.com",
+    "phone": "08167707060",
+    "company": "test",
+    "subject": "test",
+    "message": "test ..............................................",
+    "is_handled": false,
+    "handled_at": null,
+    "created_at": "2026-12-16T14:55:39.474Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 2,
+  "fields": {
+    "name": "Energy",
+    "slug": "energy",
+    "summary": "Power generation and supply, renewable and non-renewable energy, oil, gas, and petroleum products.",
+    "detailed_activities": "Power generation and supply\r\nRenewable and non-renewable energy solutions\r\nOil, gas, and petroleum products operations",
+    "image": "sectors/Gemini_Generated_Image_6e197c3df59b0b7f.jpeg",
+    "image_alt": "hybrid energy facility in Nigeria",
+    "display_order": 1,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.485Z",
+    "updated_at": "2026-12-18T13:49:18.124Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 3,
+  "fields": {
+    "name": "Agriculture and Food",
+    "slug": "agriculture-and-food",
+    "summary": "Agricultural production, processing, distribution, food products, and non-alcoholic beverages.",
+    "detailed_activities": "Agricultural production\r\nAgro-processing and distribution\r\nFood products and non-alcoholic beverages",
+    "image": "sectors/Gemini_Generated_Image_64cccf92f52b8aee.jpeg",
+    "image_alt": "Nigerian agribusiness and food processing facility",
+    "display_order": 2,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.501Z",
+    "updated_at": "2026-12-16T15:33:51.861Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 4,
+  "fields": {
+    "name": "Real Estate",
+    "slug": "real-estate",
+    "summary": "Property acquisition, development, management, leasing, and sale.",
+    "detailed_activities": "Property acquisition and development\r\nProperty management\r\nLeasing and sale of real estate assets",
+    "image": "sectors/Gemini_Generated_Image_857bc564d1f13756.jpeg",
+    "image_alt": "newly developed contemporary commercial office complex",
+    "display_order": 3,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.516Z",
+    "updated_at": "2026-12-16T15:35:16.392Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 5,
+  "fields": {
+    "name": "Transport and Logistics",
+    "slug": "transport-and-logistics",
+    "summary": "Road and rail transport, warehousing, courier, and supply-chain services.",
+    "detailed_activities": "Road and rail transport\r\nWarehousing and storage\r\nCourier and supply-chain services",
+    "image": "sectors/Gemini_Generated_Image_261fb301f9d2918b.jpeg",
+    "image_alt": "modern logistics and supply-chain hub, sleek heavy-duty cargo trucks parked neatly at organized warehouse",
+    "display_order": 4,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.589Z",
+    "updated_at": "2026-12-16T15:36:15.723Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 6,
+  "fields": {
+    "name": "Construction and Engineering",
+    "slug": "construction-and-engineering",
+    "summary": "Building works, roads, civil engineering, engineering design, installation, and maintenance.",
+    "detailed_activities": "Building works and roads\r\nCivil engineering\r\nEngineering design, installation, and maintenance",
+    "image": "sectors/Gemini_Generated_Image_9756148e134a37e0.jpeg",
+    "image_alt": "major civil engineering and highway infrastructure project in progress,",
+    "display_order": 5,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.604Z",
+    "updated_at": "2026-12-16T15:37:16.823Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 7,
+  "fields": {
+    "name": "Procurement and Trade",
+    "slug": "procurement-and-trade",
+    "summary": "Sourcing, purchasing, supply, import, export, and distribution of goods, equipment, and services.",
+    "detailed_activities": "Sourcing, purchasing, and supply\r\nImport and export trade\r\nDistribution of goods, equipment, and services",
+    "image": "sectors/Gemini_Generated_Image.jpeg",
+    "image_alt": "organized international trade and industrial procurement warehouse",
+    "display_order": 6,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.636Z",
+    "updated_at": "2026-12-16T15:38:08.518Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 8,
+  "fields": {
+    "name": "Natural Resources",
+    "slug": "natural-resources",
+    "summary": "Solid minerals exploration, processing, marketing, and related value-chain activities.",
+    "detailed_activities": "Solid minerals exploration\r\nMineral processing and marketing\r\nRelated natural resources value-chain activities",
+    "image": "sectors/Gemini_Generated_Image_1.jpeg",
+    "image_alt": "a responsible solid minerals exploration and processing facility in Nigeria",
+    "display_order": 7,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.660Z",
+    "updated_at": "2026-12-16T15:39:06.593Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 9,
+  "fields": {
+    "name": "Water and Geoscience",
+    "slug": "water-and-geoscience",
+    "summary": "Geoscientific surveys, boreholes, drilling, water resources, and geo-engineering.",
+    "detailed_activities": "Geoscientific surveys\r\nBoreholes and drilling\r\nWater resources and geo-engineering",
+    "image": "sectors/Gemini_Generated_Image_2.jpeg",
+    "image_alt": "a modern borehole drilling rig and clean water treatment infrastructure set against a scenic Nigerian landscape",
+    "display_order": 8,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.701Z",
+    "updated_at": "2026-12-16T15:39:50.465Z"
+  }
+},
+{
+  "model": "portfolio.sector",
+  "pk": 10,
+  "fields": {
+    "name": "Environment and Waste",
+    "slug": "environment-and-waste",
+    "summary": "Environmental assessments, monitoring, sanitation, waste collection, treatment, recycling, and disposal.",
+    "detailed_activities": "Environmental assessments and monitoring\r\nSanitation services\r\nWaste collection, treatment, recycling, and disposal",
+    "image": "sectors/Gemini_Generated_Image_3.jpeg",
+    "image_alt": "a modern environmental management and recycling facility, clean waste-sorting conveyor systems",
+    "display_order": 9,
+    "is_published": true,
+    "created_at": "2026-12-16T15:19:00.782Z",
+    "updated_at": "2026-12-16T15:40:33.243Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 1,
+  "fields": {
+    "title": "Energy & Power Supply Solutions",
+    "slug": "energy-power-supply-solutions",
+    "sector": 2,
+    "summary": "Reliable energy generation, supply, and petroleum/fuel distribution support.",
+    "description": "Structured energy and power solutions covering conventional and renewable energy initiatives as well as oil, gas, and petroleum product supply operations.",
+    "image": "services/Gemini_Generated_Image_59b87c25bd7cd03b.jpeg",
+    "image_alt": "Energy & Power Supply Solutions",
+    "has_detail_page": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.309Z",
+    "updated_at": "2026-12-16T16:56:11.527Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 2,
+  "fields": {
+    "title": "Agricultural Production & Agro-Processing",
+    "slug": "agricultural-production-agro-processing",
+    "sector": 3,
+    "summary": "Farm production, food processing, and supply of food and non-alcoholic beverage lines.",
+    "description": "End-to-end agricultural production, post-harvest processing, and distribution focused on quality food products and non-alcoholic beverages.",
+    "image": "services/Gemini_Generated_Image_edf1a8a373dbc7bf.jpeg",
+    "image_alt": "Agricultural Production & Agro-Processing",
+    "has_detail_page": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.321Z",
+    "updated_at": "2026-12-16T16:50:49.880Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 3,
+  "fields": {
+    "title": "Real Estate Development & Property Management",
+    "slug": "real-estate-development-property-management",
+    "sector": 4,
+    "summary": "Acquisition, development, leasing, sale, and ongoing management of properties.",
+    "description": "Comprehensive real estate services spanning land/property acquisition, development, leasing, sales, and structured property management.",
+    "image": "services/Gemini_Generated_Image_6.jpeg",
+    "image_alt": "",
+    "has_detail_page": true,
+    "is_featured": false,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.344Z",
+    "updated_at": "2026-12-16T17:01:44.394Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 4,
+  "fields": {
+    "title": "Freight, Transport & Supply-Chain Logistics",
+    "slug": "freight-transport-supply-chain-logistics",
+    "sector": 5,
+    "summary": "Road and rail transport, warehousing, courier services, and logistics coordination.",
+    "description": "Dependable transport and logistics operations including road and rail movement, warehousing, courier handling, and supply-chain execution.",
+    "image": "services/Gemini_Generated_Image_07e62ba0ff2c476f.jpeg",
+    "image_alt": "Freight, Transport & Supply-Chain Logistics",
+    "has_detail_page": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.392Z",
+    "updated_at": "2026-12-16T16:58:19.411Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 5,
+  "fields": {
+    "title": "Civil Engineering & Construction Works",
+    "slug": "civil-engineering-construction-works",
+    "sector": 6,
+    "summary": "Building works, roads, civil engineering, design, installation, and maintenance.",
+    "description": "Execution of building and road infrastructure, civil engineering works, technical design, equipment installation, and ongoing maintenance.",
+    "image": "services/Gemini_Generated_Image_5.jpeg",
+    "image_alt": "Civil Engineering & Construction Works",
+    "has_detail_page": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.424Z",
+    "updated_at": "2026-12-17T14:36:46.760Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 6,
+  "fields": {
+    "title": "Procurement, Sourcing & Import/Export Trade",
+    "slug": "procurement-sourcing-importexport-trade",
+    "sector": 7,
+    "summary": "Sourcing, purchasing, supply, import, export, and distribution of goods and equipment.",
+    "description": "Strategic procurement and commercial trade covering domestic sourcing, import and export operations, and distribution of industrial goods and equipment.",
+    "image": "services/Gemini_Generated_Image_1ee9067748831af3.jpeg",
+    "image_alt": "Procurement, Sourcing & Import/Export Trade",
+    "has_detail_page": true,
+    "is_featured": false,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.457Z",
+    "updated_at": "2026-12-16T16:59:04.457Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 7,
+  "fields": {
+    "title": "Solid Minerals & Natural Resource Value Chain",
+    "slug": "solid-minerals-natural-resource-value-chain",
+    "sector": 8,
+    "summary": "Solid minerals exploration, processing, marketing, and value-chain support.",
+    "description": "Structured participation across solid minerals exploration, processing, marketing, and related natural resource value-chain activities.",
+    "image": "services/Gemini_Generated_Image_7.jpeg",
+    "image_alt": "Solid Minerals & Natural Resource Value Chain",
+    "has_detail_page": false,
+    "is_featured": false,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.472Z",
+    "updated_at": "2026-12-16T17:01:13.787Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 8,
+  "fields": {
+    "title": "Boreholes, Drilling & Water Resource Engineering",
+    "slug": "boreholes-drilling-water-resource-engineering",
+    "sector": 9,
+    "summary": "Geoscientific surveys, borehole drilling, water resources, and geo-engineering.",
+    "description": "Technical geoscientific surveys, borehole drilling, water resource development, and geo-engineering services.",
+    "image": "services/Gemini_Generated_Image_4.jpeg",
+    "image_alt": "Boreholes, Drilling & Water Resource Engineering",
+    "has_detail_page": false,
+    "is_featured": false,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.488Z",
+    "updated_at": "2026-12-16T16:52:11.904Z"
+  }
+},
+{
+  "model": "portfolio.service",
+  "pk": 9,
+  "fields": {
+    "title": "Environmental & Waste Management Services",
+    "slug": "environmental-waste-management-services",
+    "sector": 10,
+    "summary": "Environmental assessments, monitoring, sanitation, and waste treatment/recycling.",
+    "description": "Environmental impact assessments and monitoring, sanitation operations, and safe waste collection, treatment, recycling, and disposal.",
+    "image": "services/Gemini_Generated_Image_e3e114dc91095fdf.jpeg",
+    "image_alt": "Environmental & Waste Management Services",
+    "has_detail_page": false,
+    "is_featured": false,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:36.505Z",
+    "updated_at": "2026-12-16T16:57:20.734Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 1,
+  "fields": {
+    "title": "Infrastructure & Logistics",
+    "slug": "sample-draft-project-infrastructure-logistics",
+    "sector": 5,
+    "status": "ONGOING",
+    "location": "Kano, Nigeria",
+    "summary": "Unverified placeholder record for dashboard testing only (hidden from public site).",
+    "description": "This draft record is intentionally unverified and unpublished so it never appears publicly until replaced with genuine client-approved project data.",
+    "image": "projects/Gemini_Generated_Image_8.jpeg",
+    "image_alt": "Infrastructure & Logistics",
+    "is_verified": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:38.098Z",
+    "updated_at": "2026-12-16T17:06:49.351Z"
+  }
+},
+{
+  "model": "portfolio.project",
+  "pk": 2,
+  "fields": {
+    "title": "Agro & Commodity Supply",
+    "slug": "sample-draft-project-agro-commodity-supply",
+    "sector": 3,
+    "status": "COMPLETED",
+    "location": "Nigeria",
+    "summary": "Unverified placeholder record for dashboard testing only (hidden from public site).",
+    "description": "This draft record is intentionally unverified and unpublished so it never appears publicly until replaced with genuine client-approved project data.",
+    "image": "projects/Gemini_Generated_Image_ba67a0b1419bc102.jpeg",
+    "image_alt": "Agro & Commodity Supply",
+    "is_verified": true,
+    "is_featured": true,
+    "is_published": true,
+    "created_at": "2026-12-16T16:40:38.111Z",
+    "updated_at": "2026-12-16T17:05:48.511Z"
+  }
+},
+{
+  "model": "portfolio.leadershipmember",
+  "pk": 1,
+  "fields": {
+    "full_name": "Greene Robert",
+    "role_title": "Founder",
+    "bio": "Aerial drone photography at golden hour of a major Nigerian intermodal dry port and highway interchange in Southwest Nigeria, long-haul flatbed trucks carrying containerized cargo along a newly paved multi-lane expressway beside a modern freight rail corridor, lush tropical green vegetation bordering the corridor, warm late-afternoon sunlight casting long crisp shadows, photorealistic editorial infrastructure photography, 16:9 widescreen composition, 8k, no text.",
+    "photo": "leadership/IMG_3988.jpg",
+    "photo_alt": "nonso",
+    "display_order": 1,
+    "is_published": true
+  }
+},
+{
+  "model": "portfolio.partner",
+  "pk": 1,
+  "fields": {
+    "name": "Google",
+    "description": "Wide-angle documentary corporate photography of a large-scale Nigerian agricultural commodity aggregation and storage hub in Northern Nigeria, towering galvanized steel grain silos and an open-air covered loading bay where workers in high-visibility vests load branded burlap sacks of harvested maize and soybeans onto a flatbed truck, warm Saharan-edge morning sunlight, authentic Nigerian agribusiness setting, crisp depth of field, 16:9 widescreen composition, 8k, no text.",
+    "website_url": "https://www.google.com/",
+    "logo": "partners/image_7bc4e67a.jpg",
+    "logo_alt": "",
+    "display_order": 1,
+    "is_published": true
+  }
+}
+]
