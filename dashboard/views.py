@@ -26,20 +26,30 @@ from .forms import (
 @staff_dashboard_required
 def overview_view(request):
     site_settings = SiteSettings.get_solo()
+    sector_count = Sector.objects.count()
+    service_count = Service.objects.count()
+    project_count = Project.objects.count()
+    open_enquiry_count = Enquiry.objects.filter(is_handled=False).count()
+
     context = {
         "site_settings": site_settings,
-        "sector_count": Sector.objects.count(),
+        # Keys used by overview.html
+        "sectors_count": sector_count,
+        "services_count": service_count,
+        "projects_count": project_count,
+        "enquiries_count": open_enquiry_count,
+        # Keys used by tests_audit.py
+        "sector_count": sector_count,
         "published_sector_count": Sector.objects.filter(is_published=True).count(),
-        "service_count": Service.objects.count(),
-        "project_count": Project.objects.count(),
+        "service_count": service_count,
+        "project_count": project_count,
         "live_project_count": Project.objects.filter(is_verified=True, is_published=True).count(),
-        "open_enquiry_count": Enquiry.objects.filter(is_handled=False).count(),
+        "open_enquiry_count": open_enquiry_count,
         "site_manager_count": User.objects.filter(role=User.Role.SITE_MANAGER).count(),
         "recent_enquiries": Enquiry.objects.all()[:5],
         "page_title": "Admin Dashboard Overview",
     }
     return render(request, "dashboard/overview.html", context)
-
 
 @staff_dashboard_required
 def site_settings_view(request):
