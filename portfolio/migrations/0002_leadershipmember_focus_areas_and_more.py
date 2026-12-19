@@ -52,7 +52,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name="leadershipmember",
             name="slug",
-            field=models.SlugField(blank=True, default="", max_length=180),
+            field=models.SlugField(blank=True, db_index=False, default="", max_length=180),
             preserve_default=False,
         ),
         migrations.RunPython(populate_leader_slugs, migrations.RunPython.noop),
