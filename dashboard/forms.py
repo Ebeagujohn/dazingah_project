@@ -132,19 +132,34 @@ class LeadershipMemberForm(forms.ModelForm):
         fields = [
             "full_name",
             "role_title",
+            "short_summary",
             "bio",
+            "focus_areas",
+            "leadership_philosophy",
             "photo",
             "photo_alt",
             "display_order",
             "is_published",
         ]
         widgets = {
-            "full_name": forms.TextInput(attrs={"placeholder": "Full name"}),
-            "role_title": forms.TextInput(attrs={"placeholder": "Role or title"}),
-            "bio": forms.Textarea(attrs={"rows": 4, "placeholder": "Approved biography"}),
+            "full_name": forms.TextInput(attrs={"placeholder": "e.g. Amb. Professor Ishaku Yakubu Daji"}),
+            "role_title": forms.TextInput(attrs={"placeholder": "e.g. Director, Project Management & Operations"}),
+            "short_summary": forms.Textarea(
+                attrs={"rows": 3, "placeholder": "Short 2–3 sentence summary shown on the main Leadership card"}
+            ),
+            "bio": forms.Textarea(
+                attrs={"rows": 8, "placeholder": "Full executive biography (separate paragraphs with a blank line)"}
+            ),
+            "focus_areas": forms.Textarea(
+                attrs={"rows": 5, "placeholder": "One bullet point per line (e.g. Diplomacy and International Cooperation)"}
+            ),
+            "leadership_philosophy": forms.Textarea(
+                attrs={"rows": 3, "placeholder": "Optional leadership philosophy or vision statement"}
+            ),
             "photo_alt": forms.TextInput(attrs={"placeholder": "Descriptive alt text for photo"}),
             "display_order": forms.NumberInput(attrs={"min": 0}),
         }
+
 
 
 class PartnerForm(forms.ModelForm):

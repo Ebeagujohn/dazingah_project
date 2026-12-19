@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<!-- Page Header -->
+<section class="relative overflow-hidden bg-[#0B192C] text-white py-16 lg:py-20 border-b border-white/10">
+  <div aria-hidden="true" class="absolute inset-0 bg-gradient-to-r from-[#060E1A] via-[#0B192C]/95 to-[#10243E]/85"></div>
+  <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
+      <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
+      <span class="text-slate-500">/</span>
+      <a href="{% url 'portfolio:leadership_list' %}" class="hover:text-[#D9A036] transition-colors">Leadership</a>
+      <span class="text-slate-500">/</span>
+      <span class="text-[#E5B452]">{{ leader.full_name }}</span>
+    </nav>
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white">{{ leader.full_name }}</h1>
+    <div class="w-12 h-1 bg-[#D9A036] mt-4"></div>
+    <p class="text-[#E5B452] text-sm sm:text-base font-semibold uppercase tracking-wider mt-4 max-w-4xl">
+      {{ leader.role_title }}
+    </p>
+  </div>
+</section>
+
+<!-- Profile Content -->
+<section class="py-16 lg:py-20 bg-white border-b border-slate-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Left / Top Portrait & Quick Actions -->
+      <div class="lg:col-span-4 space-y-6">
+        {% if leader.photo %}
+          <div class="rounded-2xl overflow-hidden bg-[#0B192C] border-2 border-[#D9A036]/50 shadow-lg">
+            <img
+              src="{{ leader.photo.url }}"
+              alt="{{ leader.photo_alt|default:leader.full_name }}"
+              class="w-full h-80 sm:h-96 object-cover object-top"
+            >
+          </div>
+        {% endif %}
+
+        {% if leader.leadership_philosophy %}
+          <div class="rounded-2xl bg-slate-50 border border-slate-200 border-l-4 border-l-[#D9A036] p-6">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-[#0B192C] mb-2">Leadership Philosophy</h2>
+            <p class="text-sm text-slate-700 italic leading-relaxed">“{{ leader.leadership_philosophy }}”</p>
+          </div>
+        {% endif %}
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3">
+          <a
+            href="{% url 'core:contact' %}"
+            class="inline-flex items-center justify-center px-5 py-3 rounded text-sm font-semibold bg-[#D9A036] text-[#0B192C] hover:bg-[#E5B452] transition-colors"
+          >
+            Connect With Executive Office
+          </a>
+          <a
+            href="{% url 'portfolio:leadership_list' %}"
+            class="inline-flex items-center justify-center px-5 py-3 rounded text-sm font-semibold text-[#0B192C] border border-[#0B192C] hover:bg-[#0B192C] hover:text-white transition-colors"
+          >
+            &larr; Back to All Leadership
+          </a>
+        </div>
+      </div>
+
+      <!-- Right / Main Biography & Focus Areas -->
+      <div class="lg:col-span-8 space-y-8">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#0B192C]">Executive Profile</h2>
+          <div class="w-12 h-1 bg-[#D9A036] mt-3"></div>
+        </div>
+
+        {% if bio_paragraphs %}
+          <div class="text-slate-600 text-base leading-relaxed space-y-4">
+            {% for paragraph in bio_paragraphs %}
+              <p>{{ paragraph|linebreaksbr }}</p>
+            {% endfor %}
+          </div>
+        {% elif leader.short_summary %}
+          <p class="text-slate-600 text-base leading-relaxed">{{ leader.short_summary }}</p>
+        {% endif %}
+
+        {% if focus_list %}
+          <div class="pt-4">
+            <h3 class="text-xl font-bold text-[#0B192C]">Professional Focus &amp; Core Competencies</h3>
+            <div class="w-10 h-1 bg-[#D9A036] mt-2 mb-5"></div>
+            <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {% for item in focus_list %}
+                <li class="flex items-start gap-2.5 bg-slate-50 rounded-xl border border-slate-200 px-4 py-3 text-sm text-slate-700">
+                  <span class="text-[#D9A036] font-bold mt-0.5">&#10003;</span>
+                  <span>{{ item }}</span>
+                </li>
+              {% endfor %}
+            </ul>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -131,6 +131,30 @@ def leadership_list_view(request):
     }
     return render(request, "portfolio/leadership_list.html", context)
 
+def leadership_detail_view(request, slug):
+    settings_obj = SiteSettings.get_solo()
+    leader = get_object_or_404(LeadershipMember, slug=slug, is_published=True)
+    focus_list = [
+        line.strip().lstrip("-•").strip()
+        for line in (leader.focus_areas or "").splitlines()
+        if line.strip()
+    ]
+    bio_paragraphs = [
+        p.strip()
+        for p in (leader.bio or "").split("\n\n")
+        if p.strip()
+    ]
+
+    context = {
+        "site_settings": settings_obj,
+        "leader": leader,
+        "focus_list": focus_list,
+        "bio_paragraphs": bio_paragraphs,
+        "page_title": f"{leader.full_name} | {settings_obj.company_name}",
+        "meta_description": leader.short_summary or f"{leader.full_name} — {leader.role_title}",
+    }
+    return render(request, "portfolio/leadership_detail.html", context)
+
 
 def partner_list_view(request):
     settings_obj = SiteSettings.get_solo()

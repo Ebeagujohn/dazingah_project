@@ -12,4 +12,7 @@ urlpatterns = [
     path("projects/<slug:slug>/", views.project_detail_view, name="project_detail"),
     path("leadership/", views.leadership_list_view, name="leadership_list"),
     path("partners/", views.partner_list_view, name="partner_list"),
+        path("leadership/", views.leadership_list_view, name="leadership_list"),
+    path("leadership/<slug:slug>/", views.leadership_detail_view, name="leadership_detail"),
+
 ]

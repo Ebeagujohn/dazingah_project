@@ -157,8 +157,24 @@ class Project(models.Model):
 class LeadershipMember(models.Model):
     """Optional leadership profile shown only when approved and published (FR-60, FR-62)."""
     full_name = models.CharField(max_length=150)
-    role_title = models.CharField(max_length=150)
-    bio = models.TextField(blank=True)
+    slug = models.SlugField(max_length=180, unique=True, blank=True)
+    role_title = models.CharField(max_length=250)
+    short_summary = models.TextField(
+        blank=True,
+        help_text="Brief 2–3 sentence intro displayed on the Leadership listing card.",
+    )
+    bio = models.TextField(
+        blank=True,
+        help_text="Full executive biography displayed on the individual profile page.",
+    )
+    focus_areas = models.TextField(
+        blank=True,
+        help_text="Optional bullet points (one per line) for Professional Focus or Competencies.",
+    )
+    leadership_philosophy = models.TextField(
+        blank=True,
+        help_text="Optional leadership philosophy or vision quote highlighted on the detail page.",
+    )
     photo = models.ImageField(upload_to="leadership/", blank=True, null=True)
     photo_alt = models.CharField(max_length=200, blank=True)
     display_order = models.PositiveIntegerField(default=0)
@@ -167,8 +183,20 @@ class LeadershipMember(models.Model):
     class Meta:
         ordering = ["display_order", "full_name"]
 
+    def save(self, *args, **kwargs):
+        if not self.slug:
+            base_slug = slugify(self.full_name)
+            slug = base_slug
+            counter = 1
+            while LeadershipMember.objects.filter(slug=slug).exclude(pk=self.pk).exists():
+                slug = f"{base_slug}-{counter}"
+                counter += 1
+            self.slug = slug
+        super().save(*args, **kwargs)
+
     def __str__(self):
         return f"{self.full_name} — {self.role_title}"
+
 
 
 class Partner(models.Model):
