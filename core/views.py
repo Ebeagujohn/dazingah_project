@@ -1,11 +1,12 @@
 from django.contrib import messages
+from django.http import HttpResponse
 from django.shortcuts import redirect, render
-from portfolio.models import Project, Sector, Service
+from django.urls import reverse
+
+from portfolio.models import LeadershipMember, Project, Sector, Service
+
 from .forms import EnquiryForm
 from .models import SiteSettings
-from django.http import HttpResponse
-from django.urls import reverse
-from portfolio.models import Project, Sector, Service
 
 
 def home(request):
@@ -24,6 +25,7 @@ def home(request):
         "featured_projects": featured_projects,
     }
     return render(request, "core/home.html", context)
+
 
 def home_view(request):
     settings_obj = SiteSettings.get_solo()
@@ -60,14 +62,16 @@ def about_view(request):
         for line in (settings_obj.core_values or "").splitlines()
         if line.strip()
     ]
+    leaders = LeadershipMember.objects.filter(is_published=True)
 
     context = {
         "site_settings": settings_obj,
         "core_values_list": core_values_list,
+        "leaders": leaders,
         "page_title": f"About Us | {settings_obj.company_name}",
         "meta_description": (
             f"Learn about {settings_obj.company_name} (CAC: {settings_obj.cac_number}), "
-            "our background, vision, mission, and core values."
+            "our background, vision, mission, leadership, and core values."
         ),
     }
     return render(request, "core/about.html", context)
@@ -138,7 +142,7 @@ def sitemap_xml_view(request):
     )
     xml_doc = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        '<urlset xmlns="http://sitemaps.org">\n'
         f"{xml_items}\n"
         "</urlset>"
     )

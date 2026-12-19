@@ -7,7 +7,7 @@
     <nav class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-300 mb-4" aria-label="Breadcrumb">
       <a href="{% url 'core:home' %}" class="hover:text-[#D9A036] transition-colors">Home</a>
       <span class="text-slate-500">/</span>
-      <a href="{% url 'portfolio:leadership_list' %}" class="hover:text-[#D9A036] transition-colors">Leadership</a>
+      <a href="{% url 'core:about' %}#leadership" class="hover:text-[#D9A036] transition-colors">About Us &amp; Leadership</a>
       <span class="text-slate-500">/</span>
       <span class="text-[#E5B452]">{{ leader.full_name }}</span>
     </nav>
@@ -49,12 +49,10 @@
           >
             Connect With Executive Office
           </a>
-          <a
-            href="{% url 'portfolio:leadership_list' %}"
-            class="inline-flex items-center justify-center px-5 py-3 rounded text-sm font-semibold text-[#0B192C] border border-[#0B192C] hover:bg-[#0B192C] hover:text-white transition-colors"
-          >
-            &larr; Back to All Leadership
-          </a>
+            <a href="{% url 'core:about' %}#leadership" class="inline-flex items-center justify-center px-5 py-3 rounded text-sm font-semibold text-[#0B192C] border border-[#0B192C] hover:bg-[#0B192C] hover:text-white transition-colors">
+            &larr; Back to About Us
+            </a>
+
         </div>
       </div>
 

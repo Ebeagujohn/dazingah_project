@@ -74,9 +74,6 @@
           <a href="{% url 'portfolio:sector_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Business Sectors</a>
           <a href="{% url 'portfolio:service_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Services</a>
           <a href="{% url 'portfolio:project_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Projects</a>
-          {% if site_settings.show_leadership_page %}
-            <a href="{% url 'portfolio:leadership_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Leadership</a>
-          {% endif %}
           {% if site_settings.show_partners_page %}
             <a href="{% url 'portfolio:partner_list' %}" class="text-sm font-medium text-slate-200 hover:text-[#D9A036] transition-colors">Partners</a>
           {% endif %}
@@ -99,9 +96,6 @@
           <a href="{% url 'portfolio:sector_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Business Sectors</a>
           <a href="{% url 'portfolio:service_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Services</a>
           <a href="{% url 'portfolio:project_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Projects</a>
-          {% if site_settings.show_leadership_page %}
-            <a href="{% url 'portfolio:leadership_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Leadership</a>
-          {% endif %}
           {% if site_settings.show_partners_page %}
             <a href="{% url 'portfolio:partner_list' %}" class="px-3 py-2 rounded text-sm font-medium text-slate-200 hover:text-[#D9A036]">Partners</a>
           {% endif %}

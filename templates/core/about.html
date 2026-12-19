@@ -116,6 +116,60 @@
   </div>
 </section>
 
+<!-- Leadership Section (Merged into About Us) -->
+{% if leaders %}
+<section id="leadership" class="py-20 bg-slate-50 border-b border-slate-200/70">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mb-12">
+      <h2 class="text-3xl font-bold tracking-tight text-[#0B192C]">Governance &amp; Executive Leadership</h2>
+      <div class="w-12 h-1 bg-[#D9A036] mt-3"></div>
+      <p class="text-slate-600 text-base leading-relaxed mt-4">
+        Meet the directors, shareholders, and executive leaders guiding {{ site_settings.company_name|default:"Dazingah Icons Concepts Limited" }}.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for leader in leaders %}
+        <article class="bg-white rounded-2xl border border-slate-200 hover:border-[#D9A036] transition-colors overflow-hidden shadow-xs flex flex-col">
+          {% if leader.photo %}
+            <div class="bg-[#0B192C] h-64 overflow-hidden">
+              <img
+                src="{{ leader.photo.url }}"
+                alt="{{ leader.photo_alt|default:leader.full_name }}"
+                class="w-full h-full object-cover object-top"
+              >
+            </div>
+          {% endif %}
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-[#0B192C]">{{ leader.full_name }}</h3>
+              <p class="text-xs font-semibold uppercase tracking-wider text-[#D9A036] mt-1 line-clamp-2">{{ leader.role_title }}</p>
+              {% if leader.short_summary %}
+                <p class="text-sm text-slate-600 leading-relaxed mt-3">{{ leader.short_summary }}</p>
+              {% elif leader.bio %}
+                <p class="text-sm text-slate-600 leading-relaxed mt-3">{{ leader.bio|truncatewords:28 }}</p>
+              {% endif %}
+            </div>
+
+            {% if leader.slug %}
+              <div class="pt-4 mt-5 border-t border-slate-100">
+                <a
+                  href="{% url 'portfolio:leadership_detail' leader.slug %}"
+                  class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0B192C] hover:text-[#D9A036] transition-colors"
+                >
+                  <span>Read Full Profile</span>
+                  <span aria-hidden="true">&rarr;</span>
+                </a>
+              </div>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- Bottom CTA -->
 <section class="py-16 bg-slate-50">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -131,3 +185,5 @@
   </div>
 </section>
 {% endblock %}
+
+

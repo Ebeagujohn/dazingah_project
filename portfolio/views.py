@@ -1,7 +1,9 @@
 from django.http import Http404
-from django.shortcuts import get_object_or_404, render
 from core.models import SiteSettings
 from .models import LeadershipMember, Partner, Project, Sector, Service
+from django.shortcuts import get_object_or_404, redirect, render
+from django.urls import reverse
+
 
 
 def sector_list_view(request):
@@ -118,18 +120,8 @@ def project_detail_view(request, slug):
 
 
 def leadership_list_view(request):
-    settings_obj = SiteSettings.get_solo()
-    leaders = LeadershipMember.objects.filter(is_published=True)
-    if not settings_obj.show_leadership_page and not leaders.exists():
-        raise Http404("Leadership page is not currently published.")
+    return redirect(f"{reverse('core:about')}#leadership")
 
-    context = {
-        "site_settings": settings_obj,
-        "leaders": leaders,
-        "page_title": f"Leadership | {settings_obj.company_name}",
-        "meta_description": f"Leadership team at {settings_obj.company_name}.",
-    }
-    return render(request, "portfolio/leadership_list.html", context)
 
 def leadership_detail_view(request, slug):
     settings_obj = SiteSettings.get_solo()
