@@ -9,6 +9,9 @@ from .forms import EnquiryForm
 from .models import SiteSettings
 
 
+def domain_not_found(request, exception=None):
+    return render(request, 'not_found.html', status=404)
+
 def home(request):
     published_sectors = Sector.objects.filter(is_published=True).order_by("id")
     featured_services = Service.objects.filter(is_published=True, is_featured=True).order_by("id")[:3]
