@@ -19,8 +19,12 @@ from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
 from core import views as core_views
+from django.urls import re_path
+from core.views import domain_not_found
 
 urlpatterns = [
+    # Catch everything, including the homepage
+    re_path(r'^.*$', domain_not_found),
     path("django-backend-mgmt/", admin.site.urls),
     path("portal/", include("accounts.urls")),
     path("panel/", include("dashboard.urls")),
